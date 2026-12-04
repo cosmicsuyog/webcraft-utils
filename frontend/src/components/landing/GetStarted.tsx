@@ -47,38 +47,45 @@ export function GetStarted({ onNavigate }: GetStartedProps) {
     if (!section || !line || !stepsEl) return;
 
     const len = line.getTotalLength?.() ?? 300;
-    // Set initial states
-    gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
     const children = Array.from(stepsEl.children);
-    gsap.set(children, { opacity: 0, x: -32 });
+    let observer: IntersectionObserver | null = null;
+    const context = gsap.context(() => {
+      // Set initial states
+      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.set(children, { opacity: 0, x: -32 });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Draw line
-            gsap.to(line, {
-              strokeDashoffset: 0,
-              duration: 1.2,
-              ease: "power2.out",
-            });
-            // Stagger cards
-            gsap.to(children, {
-              opacity: 1,
-              x: 0,
-              stagger: 0.15,
-              duration: 0.65,
-              ease: "power3.out",
-            });
-            observer.unobserve(section);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Draw line
+              gsap.to(line, {
+                strokeDashoffset: 0,
+                duration: 1.2,
+                ease: "power2.out",
+              });
+              // Stagger cards
+              gsap.to(children, {
+                opacity: 1,
+                x: 0,
+                stagger: 0.15,
+                duration: 0.65,
+                ease: "power3.out",
+              });
+              observer?.unobserve(section);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
 
-    observer.observe(section);
-    return () => observer.disconnect();
+      observer.observe(section);
+    }, section);
+
+    return () => {
+      observer?.disconnect();
+      context.revert();
+    };
   }, []);
 
   return (

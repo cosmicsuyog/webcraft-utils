@@ -16,16 +16,20 @@ import { Footer } from "@/components/layout/Footer";
 // ── Lenis smooth scroll (dynamic import to keep bundle lean) ──────
 function LenisInit() {
   useEffect(() => {
+    let disposed = false;
     let lenis: import("lenis").default | null = null;
     let tickerCallback: ((time: number) => void) | null = null;
     let gsapInstance: typeof import("gsap").default | null = null;
     let ScrollTriggerInstance: typeof import("gsap/ScrollTrigger").ScrollTrigger | null = null;
+    let refreshTimeout: ReturnType<typeof setTimeout> | null = null;
 
     Promise.all([
       import("lenis"),
       import("gsap"),
       import("gsap/ScrollTrigger")
     ]).then(([{ default: Lenis }, { default: gsap }, { ScrollTrigger }]) => {
+      if (disposed) return;
+
       gsapInstance = gsap;
       ScrollTriggerInstance = ScrollTrigger;
       gsap.registerPlugin(ScrollTrigger);
@@ -49,16 +53,23 @@ function LenisInit() {
       gsap.ticker.lagSmoothing(0);
 
       // Refresh ScrollTrigger to ensure all positions are calculated correctly
-      setTimeout(() => {
+      refreshTimeout = setTimeout(() => {
+        if (disposed) return;
         ScrollTrigger.refresh();
       }, 300);
     });
 
     return () => {
+      disposed = true;
+      if (refreshTimeout) clearTimeout(refreshTimeout);
+      if (lenis && ScrollTriggerInstance) {
+        lenis.off("scroll", ScrollTriggerInstance.update);
+      }
       lenis?.destroy();
       if (gsapInstance && tickerCallback) {
         gsapInstance.ticker.remove(tickerCallback);
       }
+      ScrollTriggerInstance?.refresh();
     };
   }, []);
   return null;

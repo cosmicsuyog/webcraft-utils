@@ -73,29 +73,36 @@ export function ApiShowcase({ onNavigate }: ApiShowcaseProps) {
     if (!section || !grid) return;
 
     const children = Array.from(grid.children);
-    // Set initial state
-    gsap.set(children, { opacity: 0, y: 36 });
+    let observer: IntersectionObserver | null = null;
+    const context = gsap.context(() => {
+      // Set initial state
+      gsap.set(children, { opacity: 0, y: 36 });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            gsap.to(children, {
-              opacity: 1,
-              y: 0,
-              stagger: 0.08,
-              duration: 0.6,
-              ease: "power3.out",
-            });
-            observer.unobserve(grid);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              gsap.to(children, {
+                opacity: 1,
+                y: 0,
+                stagger: 0.08,
+                duration: 0.6,
+                ease: "power3.out",
+              });
+              observer?.unobserve(grid);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
 
-    observer.observe(grid);
-    return () => observer.disconnect();
+      observer.observe(grid);
+    }, section);
+
+    return () => {
+      observer?.disconnect();
+      context.revert();
+    };
   }, []);
 
   return (

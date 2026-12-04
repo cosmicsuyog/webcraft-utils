@@ -80,7 +80,7 @@ export function Footer() {
           © {new Date().getFullYear()} WebCraft Utils · MIT License
         </span>
         <span className="footer-bottom-heart">
-          Customized with{" "}
+          Build with{" "}
           <Heart
             size={12}
             style={{ display: "inline", verticalAlign: "-1px", color: "#f43f5e" }}

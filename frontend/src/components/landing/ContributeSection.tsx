@@ -41,29 +41,36 @@ export function ContributeSection() {
     if (!section || !cards) return;
 
     const children = Array.from(cards.children);
-    // Set initial state
-    gsap.set(children, { opacity: 0, y: 48 });
+    let observer: IntersectionObserver | null = null;
+    const context = gsap.context(() => {
+      // Set initial state
+      gsap.set(children, { opacity: 0, y: 48 });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            gsap.to(children, {
-              opacity: 1,
-              y: 0,
-              stagger: 0.12,
-              duration: 0.7,
-              ease: "power3.out",
-            });
-            observer.unobserve(section);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              gsap.to(children, {
+                opacity: 1,
+                y: 0,
+                stagger: 0.12,
+                duration: 0.7,
+                ease: "power3.out",
+              });
+              observer?.unobserve(section);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
 
-    observer.observe(section);
-    return () => observer.disconnect();
+      observer.observe(section);
+    }, section);
+
+    return () => {
+      observer?.disconnect();
+      context.revert();
+    };
   }, []);
 
   return (

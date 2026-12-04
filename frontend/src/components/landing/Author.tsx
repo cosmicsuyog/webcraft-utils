@@ -73,10 +73,10 @@ export function Author() {
         <div className="author-heading">
           <p className="section-eyebrow" style={{ justifyContent: "center" }}>
             <span className="hs-eyebrow-dot" />
-            Meet the Maintainer
+            Meet the Creator
           </p>
           <h2 className="author-h2">
-            Customized by<br />
+            Build With Passion<br />
             <span className="hs-accent">Suyog Markad</span>
           </h2>
         </div>
