@@ -1,0 +1,68 @@
+{
+  "name": "webcraft-utils",
+  "version": "2.2.0",
+  "description": "A powerful toolkit that simplifies access to browser features like clipboard, notifications, battery, vibration, and more — perfect for modern web developers.",
+  "keywords": ["webdev","browser-api","clipboard","battery","notification","vibration","developer-tools","frontend","html5-api","javascript","typescript","web-utilities","productivity"],
+  "homepage": "https://github.com/cosmicsuyog/webcraft-utils",
+  "bugs": {
+    "url": "https://github.com/cosmicsuyog/webcraft-utils/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cosmicsuyog/webcraft-utils.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Suyog Markad",
+    "email": "suyogmarkad292@gmail.com",
+    "url": "https://github.com/cosmicsuyog"
+  },
+  "contributors": [{
+    "name": "Suyog Markad",
+    "url": "https://github.com/cosmicsuyog"
+  }],
+  "maintainers": [{
+    "name": "Suyog Markad",
+    "email": "suyogmarkad292@gmail.com",
+    "url": "https://github.com/cosmicsuyog"
+  }],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser/network/is-online": {
+      "types": "./dist/browser/network/isOnline/index.d.ts",
+      "import": "./dist/browser/network/isOnline/index.js"
+    },
+    "./browser/vibrate": {
+      "types": "./dist/browser/vibration/index.d.ts",
+      "import": "./dist/browser/vibration/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "import": "./dist/*/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
