@@ -76,7 +76,7 @@ export function Author() {
             Meet the Creator
           </p>
           <h2 className="author-h2">
-            Build With Passion<br />
+            Made with passion by<br />
             <span className="hs-accent">Suyog Markad</span>
           </h2>
         </div>
